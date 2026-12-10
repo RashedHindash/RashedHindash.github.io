@@ -10,7 +10,8 @@ audience: 3D animation students
 cover: /static/images/workshops/body-mechanics/banner.jpg
 slides_path: /static/images/workshops/body-mechanics/slides
 deck: https://docs.google.com/presentation/d/1mVShZBuhoEStbBnK7YQ_3zIN2ZWBPA3eXTLOfNBq1N0
-video:
+# no recording was made, so "no" leaves the Recording section off the page
+video: no
 tags: [body mechanics, teaching, 3d animation]
 order: 2
 ---

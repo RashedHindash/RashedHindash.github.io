@@ -569,7 +569,7 @@ COLLECTIONS = {
         "path": "/workshops/",
         "title": "Workshops",
         "blurb": "Masterclasses and taught sessions. Each one keeps its slides, "
-                 "a write-up of what it covered, and the recording.",
+                 "a write-up of what it covered, and the recording where there is one.",
         "layout": "workshop",
     },
     # Not tutorials: animation made to try something out. Surfaced on the home
@@ -1571,7 +1571,10 @@ def build_workshop(entry: Entry, siblings) -> str:
     banner = str(entry.cover or "")
     slides = slide_images(entry.get("slides_path"))
     deck = deck_embed(str(entry.get("deck") or ""), banner)
-    video = str(entry.get("video") or "")
+    # "video: no" means the session was never recorded, so the page has no
+    # Recording section at all. Left empty, it says the recording is coming.
+    no_recording = entry.get("video") is False
+    video = "" if no_recording else str(entry.get("video") or "")
 
     banner_html = ('<figure class="ws-banner" data-reveal><img src="%s" alt="%s" '
                    'decoding="async" fetchpriority="high" onerror="this.remove()">'
@@ -1601,8 +1604,9 @@ def build_workshop(entry: Entry, siblings) -> str:
         recording = ('<div class="soon"><p><strong>Not published yet.</strong> The '
                      "recording of this session will appear here once it's ready.</p></div>")
 
-    recording_section = ('<section class="wsection" data-reveal>'
-                         '<h2 class="wsection-head">Recording</h2>%s</section>' % recording)
+    recording_section = "" if no_recording else (
+        '<section class="wsection" data-reveal>'
+        '<h2 class="wsection-head">Recording</h2>%s</section>' % recording)
 
     bits = [("Format", entry.get("format")),
             ("Runtime", entry.get("duration")),
